@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">CatatUang</string>
+    <string name="auth_tagline">Kelola pengeluaran harian dengan cepat, rapi, dan tersinkronisasi aman di cloud.</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="nav_records">Catatan</string>
+    <string name="nav_summary">Ringkasan</string>
+    <string name="nav_budget">Anggaran</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="action_add_expense">Catat</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="widget_description">Pantau pengeluaran hari ini dan catat cepat dari layar utama.</string>
+</resources>

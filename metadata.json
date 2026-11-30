@@ -1,0 +1,6 @@
+{
+  "name": "CatatUang",
+  "description": "Aplikasi pencatatan keuangan sederhana untuk mengelola pengeluaran harian secara efisien.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

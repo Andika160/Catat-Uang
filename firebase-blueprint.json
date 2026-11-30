@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "Expense": {
+      "title": "Expense",
+      "description": "A single expense or income transaction owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the authenticated Google user."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short description of the transaction (1-80 chars)."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Amount in Indonesian Rupiah (1 to 1,000,000,000)."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "FOOD",
+            "TRANSPORT",
+            "SHOPPING",
+            "BILLS",
+            "ENTERTAINMENT",
+            "HEALTH",
+            "OTHER",
+            "SALARY",
+            "BONUS",
+            "FREELANCE",
+            "INVESTMENT",
+            "GIFT"
+          ],
+          "description": "Built-in transaction category enum name."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME"],
+          "description": "Transaction direction; defaults to EXPENSE when omitted."
+        },
+        "walletId": {
+          "type": "string",
+          "description": "Source wallet identifier (e.g. CASH, BANK, EWALLET, or custom wallet doc ID)."
+        },
+        "customCategoryId": {
+          "type": "string",
+          "description": "Optional custom category document ID."
+        },
+        "receiptPath": {
+          "type": "string",
+          "description": "Optional app-private local receipt file name or path."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local calendar date in YYYY-MM-DD format."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note (max 160 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "amount",
+        "category",
+        "dateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetSettings": {
+      "title": "BudgetSettings",
+      "description": "Daily, monthly, per-category limits, and payday budget cycle day.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dailyLimit": { "type": "integer" },
+        "monthlyLimit": { "type": "integer" },
+        "paydayStartDay": {
+          "type": "integer",
+          "description": "Day of month (1-28) when the user's monthly budget cycle starts."
+        },
+        "categoryLimits": {
+          "type": "object",
+          "description": "Optional map of category key to monthly IDR limit."
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "dailyLimit",
+        "monthlyLimit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecurringExpense": {
+      "title": "RecurringExpense",
+      "description": "Scheduled weekly or monthly recurring bill.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "integer" },
+        "category": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["WEEKLY", "MONTHLY"] },
+        "dayOfSchedule": { "type": "integer" },
+        "nextDueDateKey": { "type": "string" },
+        "note": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "amount",
+        "category",
+        "frequency",
+        "dayOfSchedule",
+        "nextDueDateKey",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletAccount": {
+      "title": "WalletAccount",
+      "description": "User funding source / wallet (Cash, Bank, E-Wallet, etc.).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "walletKind": { "type": "string", "enum": ["CASH", "BANK", "EWALLET", "OTHER"] },
+        "initialBalance": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "walletKind", "initialBalance", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "User savings goal target and current saved amount.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetAmount": { "type": "integer" },
+        "savedAmount": { "type": "integer" },
+        "iconKey": { "type": "string" },
+        "targetDateKey": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "targetAmount", "savedAmount", "iconKey", "createdAt", "updatedAt"]
+    },
+    "CustomCategory": {
+      "title": "CustomCategory",
+      "description": "User-defined transaction category with custom icon and color.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "colorHex": { "type": "integer" },
+        "categoryType": { "type": "string", "enum": ["EXPENSE", "INCOME", "BOTH"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "iconKey", "colorHex", "categoryType", "createdAt", "updatedAt"]
+    },
+    "DebtRecord": {
+      "title": "DebtRecord",
+      "description": "Receivable (split bill / lent money) or payable (debt / installment).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "personName": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "integer" },
+        "debtType": { "type": "string", "enum": ["RECEIVABLE", "PAYABLE"] },
+        "dueDateKey": { "type": "string" },
+        "settled": { "type": "boolean" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "personName", "title", "amount", "debtType", "settled", "createdAt", "updatedAt"]
+    },
+    "FavoriteTemplate": {
+      "title": "FavoriteTemplate",
+      "description": "1-tap favorite quick-log transaction template.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "integer" },
+        "category": { "type": "string" },
+        "customCategoryId": { "type": "string" },
+        "type": { "type": "string", "enum": ["EXPENSE", "INCOME"] },
+        "walletId": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amount", "category", "type", "walletId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/expenses/{expenseId}": { "schema": { "$ref": "#/entities/Expense" } },
+    "/users/{userId}/settings/{settingId}": { "schema": { "$ref": "#/entities/BudgetSettings" } },
+    "/users/{userId}/recurring_expenses/{recurringId}": { "schema": { "$ref": "#/entities/RecurringExpense" } },
+    "/users/{userId}/wallets/{walletId}": { "schema": { "$ref": "#/entities/WalletAccount" } },
+    "/users/{userId}/savings_goals/{goalId}": { "schema": { "$ref": "#/entities/SavingsGoal" } },
+    "/users/{userId}/custom_categories/{categoryId}": { "schema": { "$ref": "#/entities/CustomCategory" } },
+    "/users/{userId}/debts/{debtId}": { "schema": { "$ref": "#/entities/DebtRecord" } },
+    "/users/{userId}/favorite_templates/{templateId}": { "schema": { "$ref": "#/entities/FavoriteTemplate" } }
+  }
+}
